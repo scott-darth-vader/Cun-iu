@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Tulip for You 🌷</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fce4ec, #e8d5f5);
+    font-family: Georgia, serif;
+}
+
+h1 {
+    color: #a64d79;
+    font-size: 30px;
+    margin-bottom: 35px;
+    animation: fadeIn 2s ease forwards;
+    opacity: 0;
+}
+
+.garden {
+    position: relative;
+    width: 280px;
+    height: 350px;
+}
+
+/* Thân cây */
+.stem {
+    position: absolute;
+    width: 9px;
+    height: 0;
+    background: linear-gradient(to right, #39834b, #70bd70);
+    left: 136px;
+    bottom: 20px;
+    border-radius: 10px;
+    transform-origin: bottom;
+    animation: growStem 2s ease-out 0.3s forwards;
+}
+
+/* Lá bên trái */
+.leaf.left {
+    position: absolute;
+    width: 85px;
+    height: 38px;
+    background: linear-gradient(135deg, #8bd17c, #39834b);
+    left: 60px;
+    bottom: 105px;
+    border-radius: 100% 0 100% 0;
+    transform: rotate(-25deg) scale(0);
+    transform-origin: right bottom;
+    animation: growLeaf 1.2s ease-out 2s forwards;
+}
+
+/* Lá bên phải */
+.leaf.right {
+    position: absolute;
+    width: 95px;
+    height: 42px;
+    background: linear-gradient(135deg, #a4df83, #4a9b59);
+    left: 132px;
+    bottom: 155px;
+    border-radius: 0 100% 0 100%;
+    transform: rotate(20deg) scale(0);
+    transform-origin: left bottom;
+    animation: growLeaf 1.2s ease-out 2.4s forwards;
+}
+
+/* Bông tulip */
+.flower {
+    position: absolute;
+    width: 150px;
+    height: 140px;
+    left: 65px;
+    top: 20px;
+    transform-origin: center bottom;
+    animation: sway 3s ease-in-out 4s infinite alternate;
+}
+
+/* Các cánh hoa */
+.petal {
+    position: absolute;
+    bottom: 0;
+    width: 75px;
+    height: 115px;
+    background: linear-gradient(135deg, #ffb6cf, #ed6c9b);
+    clip-path: polygon(
+        50% 100%,
+        8% 58%,
+        0 25%,
+        15% 5%,
+        50% 0,
+        85% 5%,
+        100% 25%,
+        92% 58%
+    );
+    transform: scaleY(0);
+    transform-origin: bottom;
+}
+
+.petal.left {
+    left: 8px;
+    transform: rotate(-15deg) scaleY(0);
+    animation: bloomLeft 1.2s ease-out 3s forwards;
+}
+
+.petal.right {
+    right: 8px;
+    background: linear-gradient(135deg, #ffc4d8, #e85d91);
+    transform: rotate(15deg) scaleY(0);
+    animation: bloomRight 1.2s ease-out 3.2s forwards;
+}
+
+.petal.center {
+    left: 38px;
+    width: 75px;
+    height: 125px;
+    background: linear-gradient(135deg, #ffd0df, #f080a8);
+    z-index: 2;
+    animation: bloomCenter 1.2s ease-out 3.4s forwards;
+}
+
+/* Cánh hoa có độ bóng */
+.petal.center::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 65px;
+    background: rgba(255,255,255,0.3);
+    left: 37px;
+    top: 15px;
+}
+
+/* Đốm sáng */
+.sparkle {
+    position: absolute;
+    color: white;
+    font-size: 20px;
+    animation: sparkle 2s ease-in-out infinite alternate;
+}
+
+.s1 { top: 70px; left: 20px; }
+.s2 { top: 150px; right: 15px; animation-delay: 0.7s; }
+.s3 { top: 230px; left: 35px; animation-delay: 1.2s; }
+
+.message {
+    margin-top: 5px;
+    color: #a64d79;
+    font-size: 21px;
+    opacity: 0;
+    animation: fadeIn 2s ease 4.5s forwards;
+}
+
+@keyframes growStem {
+    to { height: 230px; }
+}
+
+@keyframes growLeaf {
+    to { transform: rotate(-25deg) scale(1); }
+}
+
+@keyframes bloomLeft {
+    to { transform: rotate(-15deg) scaleY(1); }
+}
+
+@keyframes bloomRight {
+    to { transform: rotate(15deg) scaleY(1); }
+}
+
+@keyframes bloomCenter {
+    to { transform: scaleY(1); }
+}
+
+@keyframes sway {
+    from { transform: rotate(-3deg); }
+    to { transform: rotate(3deg); }
+}
+
+@keyframes sparkle {
+    from {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Tặng vợ Hoa mụt bông Tulip ná ♡</h1>
+
+<div class="garden">
+    <div class="sparkle s1">✦</div>
+    <div class="sparkle s2">✧</div>
+    <div class="sparkle s3">✦</div>
+
+    <div class="stem"></div>
+
+    <div class="leaf left"></div>
+    <div class="leaf right"></div>
+
+    <div class="flower">
+        <div class="petal left"></div>
+        <div class="petal right"></div>
+        <div class="petal center"></div>
+    </div>
+</div>
+
+<p class="message">Anh yêuuuuu Cúnnnnnnn nhieu nhammmmmm ạaaaa♡</p>
+
+</body>
+</html>

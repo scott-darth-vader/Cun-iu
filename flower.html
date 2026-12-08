@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Flower For You</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: radial-gradient(circle, #233d3a, #08151c);
+            font-family: Georgia, serif;
+        }
+
+        h1 {
+            color: #f5d9e7;
+            font-size: 32px;
+            margin-bottom: 100px;
+            opacity: 0;
+            animation: appear 2s ease forwards 3s;
+        }
+
+        .flower {
+            position: relative;
+            width: 200px;
+            height: 250px;
+        }
+
+        /* Стебель */
+        .stem {
+            position: absolute;
+            width: 8px;
+            height: 0;
+            background: linear-gradient(to right, #28633c, #75b66a);
+            left: 96px;
+            top: 105px;
+            border-radius: 10px;
+            animation: grow 2s ease forwards;
+        }
+
+        /* Листья */
+        .leaf {
+            position: absolute;
+            width: 65px;
+            height: 30px;
+            background: linear-gradient(45deg, #277447, #8acb77);
+            border-radius: 100% 0 100% 0;
+            opacity: 0;
+        }
+
+        .leaf.left {
+            left: 42px;
+            top: 190px;
+            transform: rotate(15deg);
+            animation: leafAppear 1s forwards 1.5s;
+        }
+
+        .leaf.right {
+            left: 100px;
+            top: 160px;
+            transform: rotate(75deg);
+            animation: leafAppear 1s forwards 2s;
+        }
+
+        /* Цветок */
+        .center {
+            position: absolute;
+            width: 38px;
+            height: 38px;
+            left: 81px;
+            top: 80px;
+            background: radial-gradient(circle, #ffef9a, #e8a52c);
+            border-radius: 50%;
+            z-index: 3;
+            box-shadow: 0 0 25px #ffcf52;
+            opacity: 0;
+            animation: bloom 1s forwards 2s;
+        }
+
+        .petal {
+            position: absolute;
+            width: 35px;
+            height: 65px;
+            left: 82px;
+            top: 20px;
+            background: linear-gradient(to top, #ffb6d0, #fff0f5);
+            border-radius: 50%;
+            transform-origin: 50% 80px;
+            opacity: 0;
+            animation: bloom 1s forwards 2.3s;
+        }
+
+        .petal:nth-child(1) { transform: rotate(0deg); }
+        .petal:nth-child(2) { transform: rotate(45deg); }
+        .petal:nth-child(3) { transform: rotate(90deg); }
+        .petal:nth-child(4) { transform: rotate(135deg); }
+        .petal:nth-child(5) { transform: rotate(180deg); }
+        .petal:nth-child(6) { transform: rotate(225deg); }
+        .petal:nth-child(7) { transform: rotate(270deg); }
+        .petal:nth-child(8) { transform: rotate(315deg); }
+
+        /* Анимация */
+        @keyframes grow {
+            to { height: 140px; }
+        }
+
+        @keyframes leafAppear {
+            to { opacity: 1; }
+        }
+
+        @keyframes bloom {
+            from {
+                opacity: 0;
+                scale: 0.1;
+            }
+            to {
+                opacity: 1;
+                scale: 1;
+            }
+        }
+
+        @keyframes appear {
+            to { opacity: 1; }
+        }
+
+        /* Светлячки */
+        .firefly {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #fff3a6;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #fff3a6;
+            animation: float 4s infinite alternate ease-in-out;
+        }
+
+        .firefly:nth-of-type(1) {
+            left: 15%;
+            top: 25%;
+        }
+
+        .firefly:nth-of-type(2) {
+            left: 80%;
+            top: 35%;
+            animation-delay: 1s;
+        }
+
+        .firefly:nth-of-type(3) {
+            left: 70%;
+            top: 75%;
+            animation-delay: 2s;
+        }
+
+        .firefly:nth-of-type(4) {
+            left: 25%;
+            top: 70%;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes float {
+            from {
+                transform: translate(0, 0);
+                opacity: 0.3;
+            }
+            to {
+                transform: translate(20px, -30px);
+                opacity: 1;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="firefly"></div>
+    <div class="firefly"></div>
+    <div class="firefly"></div>
+    <div class="firefly"></div>
+
+    <h1>A little flower for you ♡</h1>
+
+    <div class="flower">
+
+        <div class="stem"></div>
+
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+
+        <div class="center"></div>
+
+    </div>
+
+</body>
+</html>
