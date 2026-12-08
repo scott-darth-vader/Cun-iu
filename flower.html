@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>A Tulip for You 🌷</title>
+    <title>Cho emmm them mụt bông nuaaa náaa 💐</title>
 
     <style>
         * {
@@ -24,47 +24,46 @@
             font-family: Georgia, serif;
             background: linear-gradient(
                 135deg,
-                #fce4ec,
+                #e5e9ff,
                 #f3e5f5,
-                #e8dff5
+                #fce4ec
             );
         }
 
-        /* Tiêu đề */
         h1 {
-            color: #a64d79;
+            color: #7772ad;
             font-size: clamp(25px, 5vw, 34px);
             text-align: center;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             opacity: 0;
-            animation: fadeIn 1.5s ease 0.5s forwards;
+            animation: fadeIn 1.5s ease 0.4s forwards;
         }
 
         .subtitle {
-            color: #b47b9a;
+            color: #9690bd;
             font-size: 15px;
-            margin-bottom: 10px;
+            margin-bottom: 5px;
             opacity: 0;
-            animation: fadeIn 1.5s ease 1s forwards;
+            animation: fadeIn 1.5s ease 0.9s forwards;
         }
 
-        /* Khu vực trồng hoa */
+        /* Khu vực cây hoa */
         .garden {
             position: relative;
-            width: 320px;
-            height: 370px;
+            width: 330px;
+            height: 405px;
             max-width: 100vw;
         }
 
-        /* Bóng dưới gốc cây */
+        /* Mặt đất */
         .ground {
             position: absolute;
-            bottom: 18px;
+            bottom: 20px;
             left: 50%;
             width: 180px;
             height: 22px;
             border-radius: 50%;
-            background: rgba(99, 75, 110, 0.12);
+            background: rgba(91, 87, 130, 0.13);
             transform: translateX(-50%);
         }
 
@@ -73,193 +72,232 @@
             position: absolute;
             left: 50%;
             bottom: 30px;
-            width: 10px;
+            width: 11px;
             height: 0;
-            border-radius: 10px;
+            border-radius: 12px;
             background: linear-gradient(
                 to right,
-                #397c49,
-                #75ba6c
+                #367b4c,
+                #8acb82
             );
             transform: translateX(-50%);
             transform-origin: bottom;
-            animation: growStem 2s ease-out 0.5s forwards;
+            animation: growStem 2s ease-out 0.3s forwards;
             z-index: 1;
         }
 
-        /* Lá cây */
+        /* Lá cẩm tú cầu */
         .leaf {
             position: absolute;
-            width: 105px;
-            height: 48px;
+            width: 115px;
+            height: 70px;
             opacity: 0;
             background: linear-gradient(
                 135deg,
-                #a7df86,
-                #4b9b59
+                #a8d98c,
+                #4c9a5c
             );
-        }
-
-        .leaf.left {
-            right: 50%;
-            bottom: 105px;
-            border-radius: 100% 0 100% 0;
-            transform: rotate(15deg) scale(0);
-            transform-origin: right bottom;
-            animation: growLeftLeaf 1.2s ease-out 2.3s forwards;
-        }
-
-        .leaf.right {
-            left: 50%;
-            bottom: 150px;
-            width: 110px;
-            height: 48px;
-            border-radius: 0 100% 0 100%;
-            background: linear-gradient(
-                135deg,
-                #8bcf78,
-                #3e8951
+            clip-path: polygon(
+                50% 100%,
+                38% 88%,
+                25% 92%,
+                18% 77%,
+                7% 73%,
+                12% 58%,
+                0 48%,
+                14% 40%,
+                10% 25%,
+                27% 29%,
+                35% 12%,
+                46% 22%,
+                50% 0,
+                56% 22%,
+                68% 12%,
+                75% 29%,
+                90% 25%,
+                86% 40%,
+                100% 48%,
+                88% 58%,
+                93% 72%,
+                81% 76%,
+                75% 90%,
+                62% 89%
             );
-            transform: rotate(-15deg) scale(0);
-            transform-origin: left bottom;
-            animation: growRightLeaf 1.2s ease-out 2.7s forwards;
+            filter: drop-shadow(0 3px 3px rgba(40, 100, 50, 0.12));
+            z-index: 2;
         }
 
-        /* Đường gân lá */
         .leaf::after {
             content: "";
             position: absolute;
             left: 10%;
             top: 50%;
-            width: 85%;
-            height: 1px;
-            background: rgba(255, 255, 255, 0.4);
-            transform: rotate(-12deg);
+            width: 80%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.38);
+            transform: rotate(-15deg);
         }
 
-        /* Bông tulip */
-        .flower {
+        .leaf.left {
+            left: 55px;
+            bottom: 100px;
+            transform: rotate(-25deg) scale(0);
+            transform-origin: right bottom;
+            animation: growLeftLeaf 1.2s ease-out 2s forwards;
+        }
+
+        .leaf.right {
+            left: 165px;
+            bottom: 140px;
+            width: 110px;
+            height: 68px;
+            background: linear-gradient(
+                135deg,
+                #b0e19a,
+                #498d57
+            );
+            transform: rotate(20deg) scale(0);
+            transform-origin: left bottom;
+            animation: growRightLeaf 1.2s ease-out 2.3s forwards;
+        }
+
+        /* Chùm hoa cẩm tú cầu */
+        .flower-head {
             position: absolute;
-            left: 50%;
-            top: 20px;
-            width: 180px;
-            height: 160px;
-            transform: translateX(-50%);
-            animation: sway 3.5s ease-in-out 4.5s infinite alternate;
-            z-index: 3;
+            width: 250px;
+            height: 225px;
+            left: 40px;
+            top: 5px;
+            transform-origin: center bottom;
+            animation: sway 4s ease-in-out 4.5s infinite alternate;
+            z-index: 4;
         }
 
-        /* Các cánh hoa */
-        .petal {
+        /* Một bông nhỏ trong chùm */
+        .floret {
             position: absolute;
-            bottom: 0;
-            width: 78px;
-            height: 125px;
-            border-radius: 48% 48% 20% 20%;
-            clip-path: polygon(
-                50% 100%,
-                8% 68%,
-                0 28%,
-                14% 7%,
-                34% 0,
-                50% 18%,
-                66% 0,
-                86% 7%,
-                100% 28%,
-                92% 68%
+            width: 43px;
+            height: 43px;
+
+            --light: #d7e5ff;
+            --mid: #a9c5fa;
+            --dark: #829fe5;
+            --center: #f9f2ba;
+
+            background:
+                radial-gradient(
+                    ellipse 34% 46% at 50% 18%,
+                    var(--light) 0 90%,
+                    transparent 100%
+                ),
+                radial-gradient(
+                    ellipse 34% 46% at 50% 82%,
+                    var(--mid) 0 90%,
+                    transparent 100%
+                ),
+                radial-gradient(
+                    ellipse 34% 46% at 18% 50%,
+                    var(--mid) 0 90%,
+                    transparent 100%
+                ),
+                radial-gradient(
+                    ellipse 34% 46% at 82% 50%,
+                    var(--dark) 0 90%,
+                    transparent 100%
+                );
+
+            filter: drop-shadow(
+                0 2px 2px rgba(90, 90, 150, 0.12)
             );
-            transform-origin: bottom center;
+
+            opacity: 0;
+            transform: rotate(var(--turn, 0deg)) scale(0);
+            animation: bloom 1s ease-out var(--delay, 0s) forwards;
         }
 
-        /* Cánh bên trái */
-        .petal.left {
-            left: 16px;
-            background: linear-gradient(
-                135deg,
-                #ffd0df,
-                #ed7da6
-            );
-            transform: rotate(-17deg) scaleY(0);
-            animation: bloomLeft 1.2s ease-out 3.3s forwards;
-            z-index: 1;
-        }
-
-        /* Cánh bên phải */
-        .petal.right {
-            right: 16px;
-            background: linear-gradient(
-                135deg,
-                #ffc0d5,
-                #e96899
-            );
-            transform: rotate(17deg) scaleY(0);
-            animation: bloomRight 1.2s ease-out 3.5s forwards;
-            z-index: 2;
-        }
-
-        /* Cánh ở giữa */
-        .petal.center {
-            left: 51px;
-            width: 78px;
-            height: 140px;
-            background: linear-gradient(
-                135deg,
-                #ffe0e9,
-                #f28caf
-            );
-            transform: scaleY(0);
-            animation: bloomCenter 1.3s ease-out 3.7s forwards;
-            z-index: 3;
-        }
-
-        /* Vân sáng trên cánh giữa */
-        .petal.center::after {
+        /* Tâm nhỏ của từng bông */
+        .floret::after {
             content: "";
             position: absolute;
-            top: 25px;
             left: 50%;
-            width: 2px;
-            height: 80px;
-            background: rgba(255, 255, 255, 0.3);
-            transform: translateX(-50%);
+            top: 50%;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--center);
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 4px rgba(255, 255, 255, 0.7);
         }
 
-        /* Đốm sáng trang trí */
+        /* Màu xanh */
+        .floret.blue {
+            --light: #dceaff;
+            --mid: #a9c8fb;
+            --dark: #7d9de8;
+            --center: #fff1bd;
+        }
+
+        /* Màu tím */
+        .floret.purple {
+            --light: #eee0ff;
+            --mid: #c8a9f1;
+            --dark: #a58bdc;
+            --center: #fff2c3;
+        }
+
+        /* Màu hồng */
+        .floret.pink {
+            --light: #ffe0ed;
+            --mid: #f5b5d1;
+            --dark: #df8ebc;
+            --center: #fff4bc;
+        }
+
+        /* Màu trắng xanh */
+        .floret.pale {
+            --light: #f1f3ff;
+            --mid: #d4e4f8;
+            --dark: #a9c5e8;
+            --center: #fff4c9;
+        }
+
+        /* Đốm sáng */
         .sparkle {
             position: absolute;
             color: white;
-            font-size: 23px;
+            font-size: 22px;
             opacity: 0;
             animation: sparkle 2s ease-in-out infinite alternate;
+            z-index: 5;
         }
 
-        .sparkle.one {
+        .s1 {
             top: 90px;
-            left: 25px;
+            left: 15px;
         }
 
-        .sparkle.two {
-            top: 170px;
-            right: 20px;
-            animation-delay: 0.7s;
+        .s2 {
+            top: 160px;
+            right: 12px;
+            animation-delay: 0.5s;
         }
 
-        .sparkle.three {
+        .s3 {
             top: 260px;
-            left: 45px;
-            animation-delay: 1.2s;
+            left: 30px;
+            animation-delay: 1s;
         }
 
-        .sparkle.four {
-            top: 45px;
-            right: 40px;
-            animation-delay: 1.6s;
+        .s4 {
+            top: 50px;
+            right: 30px;
+            animation-delay: 1.4s;
         }
 
         /* Lời nhắn */
         .message {
-            color: #a64d79;
-            font-size: 20px;
+            color: #7772ad;
+            font-size: 19px;
             text-align: center;
             padding: 0 15px;
             opacity: 0;
@@ -267,80 +305,56 @@
         }
 
         .heart {
-            color: #e879a6;
+            color: #e58db6;
         }
 
-        /* Animation */
+        /* Các hiệu ứng */
         @keyframes growStem {
-            from {
-                height: 0;
-            }
-            to {
-                height: 250px;
-            }
+            from { height: 0; }
+            to { height: 255px; }
         }
 
         @keyframes growLeftLeaf {
             from {
                 opacity: 0;
-                transform: rotate(15deg) scale(0);
+                transform: rotate(-25deg) scale(0);
             }
             to {
                 opacity: 1;
-                transform: rotate(15deg) scale(1);
+                transform: rotate(-25deg) scale(1);
             }
         }
 
         @keyframes growRightLeaf {
             from {
                 opacity: 0;
-                transform: rotate(-15deg) scale(0);
+                transform: rotate(20deg) scale(0);
             }
             to {
                 opacity: 1;
-                transform: rotate(-15deg) scale(1);
+                transform: rotate(20deg) scale(1);
             }
         }
 
-        @keyframes bloomLeft {
+        @keyframes bloom {
             from {
-                transform: rotate(-17deg) scaleY(0);
+                opacity: 0;
+                transform: rotate(var(--turn, 0deg)) scale(0);
             }
             to {
-                transform: rotate(-17deg) scaleY(1);
-            }
-        }
-
-        @keyframes bloomRight {
-            from {
-                transform: rotate(17deg) scaleY(0);
-            }
-            to {
-                transform: rotate(17deg) scaleY(1);
-            }
-        }
-
-        @keyframes bloomCenter {
-            from {
-                transform: scaleY(0);
-            }
-            to {
-                transform: scaleY(1);
+                opacity: 1;
+                transform: rotate(var(--turn, 0deg)) scale(1);
             }
         }
 
         @keyframes sway {
-            from {
-                transform: translateX(-50%) rotate(-3deg);
-            }
-            to {
-                transform: translateX(-50%) rotate(3deg);
-            }
+            from { transform: rotate(-3deg); }
+            to { transform: rotate(3deg); }
         }
 
         @keyframes sparkle {
             from {
-                opacity: 0.2;
+                opacity: 0.15;
                 transform: scale(0.7);
             }
             to {
@@ -360,7 +374,6 @@
             }
         }
 
-        /* Hỗ trợ người không thích chuyển động */
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -374,33 +387,76 @@
 
 <body>
 
-    <h1>A Little Tulip for You</h1>
-    <p class="subtitle">A little surprise, just for you...</p>
+    <h1>A iu emmmmm</h1>
+    <p class="subtitle"></p>
 
     <div class="garden">
 
         <div class="ground"></div>
 
-        <div class="sparkle one">✦</div>
-        <div class="sparkle two">✧</div>
-        <div class="sparkle three">✦</div>
-        <div class="sparkle four">✧</div>
+        <div class="sparkle s1">✦</div>
+        <div class="sparkle s2">✧</div>
+        <div class="sparkle s3">✦</div>
+        <div class="sparkle s4">✧</div>
 
         <div class="stem"></div>
 
         <div class="leaf left"></div>
         <div class="leaf right"></div>
 
-        <div class="flower">
-            <div class="petal left"></div>
-            <div class="petal right"></div>
-            <div class="petal center"></div>
+        <div class="flower-head">
+
+            <!-- Hàng trên cùng -->
+            <div class="floret blue" style="left: 103px; top: 0px; --delay: 1.5s; --turn: -10deg;"></div>
+
+            <div class="floret purple" style="left: 63px; top: 15px; --delay: 1.7s; --turn: 12deg;"></div>
+
+            <div class="floret blue" style="left: 145px; top: 15px; --delay: 1.8s; --turn: -8deg;"></div>
+
+            <!-- Hàng thứ hai -->
+            <div class="floret pale" style="left: 25px; top: 45px; --delay: 2s; --turn: 15deg;"></div>
+
+            <div class="floret blue" style="left: 82px; top: 38px; --delay: 2.1s; --turn: -12deg;"></div>
+
+            <div class="floret pink" style="left: 130px; top: 40px; --delay: 2.2s; --turn: 8deg;"></div>
+
+            <div class="floret purple" style="left: 180px; top: 52px; --delay: 2.3s; --turn: -15deg;"></div>
+
+            <!-- Hàng giữa -->
+            <div class="floret blue" style="left: 5px; top: 88px; --delay: 2.4s; --turn: 10deg;"></div>
+
+            <div class="floret purple" style="left: 48px; top: 78px; --delay: 2.5s; --turn: -8deg;"></div>
+
+            <div class="floret pale" style="left: 93px; top: 82px; --delay: 2.6s; --turn: 15deg;"></div>
+
+            <div class="floret blue" style="left: 140px; top: 82px; --delay: 2.7s; --turn: -10deg;"></div>
+
+            <div class="floret pink" style="left: 188px; top: 95px; --delay: 2.8s; --turn: 12deg;"></div>
+
+            <!-- Hàng dưới -->
+            <div class="floret purple" style="left: 23px; top: 130px; --delay: 2.9s; --turn: -12deg;"></div>
+
+            <div class="floret blue" style="left: 67px; top: 125px; --delay: 3s; --turn: 10deg;"></div>
+
+            <div class="floret pale" style="left: 112px; top: 128px; --delay: 3.1s; --turn: -15deg;"></div>
+
+            <div class="floret purple" style="left: 158px; top: 135px; --delay: 3.2s; --turn: 12deg;"></div>
+
+            <div class="floret blue" style="left: 195px; top: 140px; --delay: 3.3s; --turn: -10deg;"></div>
+
+            <!-- Các bông phía dưới chùm -->
+            <div class="floret pink" style="left: 53px; top: 167px; --delay: 3.4s; --turn: 8deg;"></div>
+
+            <div class="floret blue" style="left: 103px; top: 173px; --delay: 3.5s; --turn: -8deg;"></div>
+
+            <div class="floret purple" style="left: 150px; top: 175px; --delay: 3.6s; --turn: 12deg;"></div>
+
         </div>
 
     </div>
 
     <p class="message">
-        Hope this little flower makes you smile
+        Tặng cún mụt bông nua nè 
         <span class="heart">♡</span>
     </p>
 
